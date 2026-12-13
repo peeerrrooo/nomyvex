@@ -1,6 +1,19 @@
 # Nomyvex
 Universal Proxy Client for iOS, Android, macOS, Windows.
 
+Supported procotols:
+- VLESS (Xray)
+- NaiveProxy
+- Mieru
+- Brook
+- TrustTunnel
+- AnyTLS
+- Amnezia Wireguard (v3.1)
+
+Supported routing:
+- Mihimo routing and Mihimo .mrs files
+- Auto build .mrs files to Xray .dat files
+
 ## Deep Links
 
 One `nomyvex://import` link can add subscriptions, add and enable routing, and change settings. Open the link on a phone or computer where the app is installed: from a chat, a browser, a QR code, or by pasting it in the app. This works both when the app is closed and when it is already open.
