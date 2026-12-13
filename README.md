@@ -2,13 +2,13 @@
 Universal Proxy Client for iOS, Android, macOS, Windows.
 
 Supported procotols:
-- VLESS (Xray)
-- NAIVEPROXY
-- MIERU
-- BROOK
-- TRUSTTUNNEL
-- ANYTLS
-- AMNEZIA Wireguard (v3.1)
+- Vless (Xray)
+- NaiveProxy
+- Mieru
+- Brook
+- TrustTunnel
+- AnyTLS
+- Amnezia Wireguard (v3.1)
 
 Supported routing:
 - Mihimo routing and Mihimo .mrs files
