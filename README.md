@@ -3,12 +3,12 @@ Universal Proxy Client for iOS, Android, macOS, Windows.
 
 Supported procotols:
 - VLESS (Xray)
-- NaiveProxy
-- Mieru
-- Brook
-- TrustTunnel
-- AnyTLS
-- Amnezia Wireguard (v3.1)
+- NAIVEPROXY
+- MIERU
+- BROOK
+- TRUSTTUNNEL
+- ANYTLS
+- AMNEZIA Wireguard (v3.1)
 
 Supported routing:
 - Mihimo routing and Mihimo .mrs files
@@ -20,7 +20,7 @@ One `nomyvex://import` link can add subscriptions, add and enable routing, and c
 
 Before it changes anything, the app shows exactly what the link will bring. Everything is selected until you clear what you do not want. Apply changes only what is selected. Cancelling or closing changes nothing. A subscription with the same address, a setting with the same value, and routing that is already active in the same form do not appear in the list. If there is nothing to change, the app says so.
 
-## What the link looks like
+### What the link looks like
 
 ```text
 nomyvex://import?data=<JSON encoded as base64url>
@@ -58,17 +58,17 @@ nomyvex://import?data=<JSON encoded as base64url>
 }
 ```
 
-## Subscriptions
+### Subscriptions
 
 A link may contain up to 20 subscriptions. Each one has an `http://` or `https://` address and an optional name. The name means the same thing as `#name` at the end of a subscription address. A subscription that is already in the app is skipped.
 
-## Routing
+### Routing
 
 A link carries only a full profile: a name, rules, and lists.
 
 A rule is a kind (`domain-suffix`, `domain`, or `ip-cidr`), an action (`direct`, `proxy`, or `block`), and a value. A list is a kind (`domain` or `ip`), an action, an `https` address on a public host, and a name of up to 60 characters. The profile is saved and enabled once the lists have been downloaded. A profile with the same name and the same rules and lists is only enabled. If the rules or lists differ, the profile is updated and enabled. A list that failed to download is taken from another profile with the same address. If no such list exists, routing is not enabled.
 
-### Russia
+#### Russia
 
 ```json
 {
@@ -95,7 +95,7 @@ A rule is a kind (`domain-suffix`, `domain`, or `ip-cidr`), an action (`direct`,
 }
 ```
 
-### China
+#### China
 
 ```json
 {
@@ -122,7 +122,7 @@ A rule is a kind (`domain-suffix`, `domain`, or `ip-cidr`), an action (`direct`,
 }
 ```
 
-### Iran
+#### Iran
 
 ```json
 {
@@ -148,7 +148,7 @@ A rule is a kind (`domain-suffix`, `domain`, or `ip-cidr`), an action (`direct`,
 }
 ```
 
-## Settings
+### Settings
 
 The `settings` object is optional, and so is every field inside it. You can pass any subset. A missing key does not change a value that is already saved, and it does not put the default back. An invalid value or an unknown key rejects the whole link.
 
@@ -182,7 +182,7 @@ The `settings` object is optional, and so is every field inside it. You can pass
 
 An empty `headers`, `device-headers`, or `response-headers` list is what clears the set. Passing the key is not the same as omitting it.
 
-### Protocol order
+#### Protocol order
 
 By default the protocols go in this order: vless, naiveproxy, mieru, brook, trusttunnel, anytls, amneziawg. A link must include all seven, each once, in the order they should be shown. Omitting one, repeating one, or using an unknown name rejects the link. `"reset"` restores the default order.
 
@@ -195,7 +195,7 @@ By default the protocols go in this order: vless, naiveproxy, mieru, brook, trus
 }
 ```
 
-### Custom request headers
+#### Custom request headers
 
 `headers` are extra headers sent with every network request. An item is a `"Name:value"` string or an object `{ "name", "value" }`; the two forms can be mixed. The list replaces the current one entirely. A name has no spaces, a value is at most 1024 characters, and there are at most 20 items. The default list is empty.
 
@@ -215,7 +215,7 @@ When the same name appears more than once, the later header replaces the earlier
 3. `User-Agent`. By default this is `nomyvex/<app version>`. An empty string in the link restores that value.
 4. The custom `headers` list, on every network request. An item with the same name replaces User-Agent, a device header, and the three cache-bypass headers.
 
-### Device data
+#### Device data
 
 `device-headers` are headers whose value the app takes from the device, not from the link. An item is `{ "name", "source" }`. The list replaces the current one entirely, so an empty list clears it. A name is not repeated regardless of case, and there are at most 20 items. The source value is not placed in the link. A source with no value is not sent on the request.
 
@@ -238,7 +238,7 @@ By default the whole set is on and is sent on the subscription request in this o
 }
 ```
 
-### Subscription response headers
+#### Subscription response headers
 
 `response-headers` are headers the app reads from the subscription response and does not send on the request. An item is `{ "name", "purpose" }`. The list replaces the current one entirely, so an empty list clears it. A name is not repeated regardless of case, and there are at most 20 items. Any other purpose rejects the whole link. The values of these headers are not part of the link.
 
@@ -292,6 +292,6 @@ A custom set replaces the default set entirely. In the example below the title i
 }
 ```
 
-## When the link is rejected
+### When the link is rejected
 
 An invalid value, an unknown key, a version other than `1`, or a damaged `data` record rejects the whole link. Subscriptions, routing, and settings already in the app stay as they are. A missing field does not by itself spoil the link: it leaves what is already saved.
