@@ -1,5 +1,5 @@
 # Nomyvex
-Universal Proxy Client for iOS, Android, macOS, Windows.
+Universal Proxy Client for iOS, Android, MacOS, Windows.
 
 - [Android Application](https://github.com/peeerrrooo/nomyvex-android)
 - [MacOS Application](https://github.com/peeerrrooo/nomyvex-macos)
