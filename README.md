@@ -1,6 +1,10 @@
 # Nomyvex
 Universal Proxy Client for iOS, Android, macOS, Windows.
 
+- [Android Application](https://github.com/peeerrrooo/nomyvex-android)
+- [MacOS Application](https://github.com/peeerrrooo/nomyvex-macos)
+- [Windows Application](https://github.com/peeerrrooo/nomyvex-windows)
+
 Supported procotols:
 - Vless (Xray)
 - NaiveProxy
